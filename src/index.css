@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Colours used by the pages and, through getComputedStyle, by the canvases. */
+:root {
+  --paper: #f3f4f1; --card: #ffffff; --ink: #1a1d1f; --soft: #5b6266; --line: #d9dcd6;
+  --clay: #b5432b; --on-clay: #ffffff;
+  --bar: #a9b1b3; --compare: #e0a012; --write: #b5432b; --done: #2f7a5a;
+  --cell: #ffffff; --grid-line: #e6e8e3; --wall: #2a2f32; --mud: #b48a5c;
+  --frontier: #f3dc9a; --visited: #b5dacb; --route: #b5432b;
+}
+[data-theme="dark"] {
+  --paper: #141718; --card: #1d2123; --ink: #eceeea; --soft: #a0a8aa; --line: #33393c;
+  --clay: #d9613f; --on-clay: #1a0d08;
+  --bar: #566063; --compare: #f0b93a; --write: #e8714f; --done: #52b58a;
+  --cell: #1d2123; --grid-line: #282d30; --wall: #8b9598; --mud: #8a6741;
+  --frontier: #6b5a24; --visited: #245746; --route: #f2805c;
+}
+/* The running track. The same in light and dark mode. */
+.track {
+  --ink: #ffffff; --soft: #f6d9cf; --line: #ffffff;
+  --bar: #d98a75; --compare: #ffd45c; --write: #2b0f08; --done: #ffffff;
+  background: #a83c25; color: #fff;
+}
+
+@theme inline {
+  --color-paper: var(--paper); --color-card: var(--card); --color-ink: var(--ink); --color-soft: var(--soft);
+  --color-line: var(--line); --color-clay: var(--clay); --color-on-clay: var(--on-clay); --color-done: var(--done);
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); }
+  h1, h2 { font-stretch: 118%; font-weight: 800; letter-spacing: -0.015em; text-wrap: balance; }
+  button, select, input[type="range"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  pre { font-variant-ligatures: none; }
+  :focus-visible { outline: 3px solid var(--compare); outline-offset: 2px; }
+  input[type="range"] { accent-color: var(--clay); width: 100%; height: 1.5rem; }
+}
